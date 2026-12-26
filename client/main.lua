@@ -140,7 +140,7 @@ local function panel()
             if c.crew > (own and 1 or 0) then d.rows[#d.rows + 1] = { L('panel_crew'), tostring(c.crew) } end
             if c.text then d.note = c.text end
             if not own then d.hint = L(c.crew == 0 and 'hint_take' or 'hint_join', Config.ActionKey)
-            elseif not F.masked and (F.room or c.kind == 'gas') then d.hint = L('hint_mask', Config.ActionKey) end
+            elseif not F.protected() and (F.room or c.kind == 'gas') then d.hint = L('hint_mask', Config.ActionKey) end
         end
         d.foot = { { L('panel_done'), tostring(F.state.done) }, { L('panel_total'), '$' .. F.state.total } }
     end
@@ -176,17 +176,21 @@ RegisterNetEvent('rsg-firefighter:client:vehicle', function(net) F.veh = net end
 
 ---------------------------------------------------------------- the gas mask
 local face -- what the player wore before
-function F.mask(on)
-    if on == F.masked then return end
-    local ped = PlayerPedId()
-    F.masked = on
+local wanted, changing = false, false
+
+local function freemode(ped)
+    local model = GetEntityModel(ped)
+    return model == `mp_m_freemode_01` or model == `mp_f_freemode_01`
+end
+
+local function change(ped, on)
     if on then
         if F.loadAnim('mp_masks@on_foot') then
             TaskPlayAnim(ped, 'mp_masks@on_foot', 'put_on_mask', 8.0, -8.0, 800, 48, 0.0, false, false, false)
             Wait(500)
+            ped = PlayerPedId()
         end
-        local model = GetEntityModel(ped)
-        if model == `mp_m_freemode_01` or model == `mp_f_freemode_01` then
+        if freemode(ped) then
             face = { GetPedDrawableVariation(ped, 1), GetPedTextureVariation(ped, 1) }
             SetPedComponentVariation(ped, 1, Config.Mask.drawable, Config.Mask.texture, 0)
         end
@@ -194,6 +198,34 @@ function F.mask(on)
         SetPedComponentVariation(ped, 1, face[1], face[2], 0)
         face = nil
     end
+    F.masked = on
+end
+
+-- Loading the animation takes time and the key can be pressed again meanwhile. One change runs at a time, and it goes on until the
+-- mask is what was asked for last, so that what the player sees and what protects them are always the same.
+function F.mask(on)
+    wanted = on
+    if changing then return end
+    changing = true
+    while F.masked ~= wanted do
+        local ok, err = pcall(change, PlayerPedId(), wanted)
+        if not ok then print(('^1[rsg-firefighter] mask: %s^0'):format(err)) F.masked = wanted end
+    end
+    changing = false
+end
+function F.toggleMask()
+    if not changing then F.mask(not F.masked) end
+end
+
+-- Safe from smoke and gas: the mask of the job, or a gas mask from the player's own clothes.
+function F.protected()
+    if F.masked then return true end
+    local ped = PlayerPedId()
+    if not freemode(ped) then return false end
+    local worn = GetPedDrawableVariation(ped, 1)
+    if worn == Config.Mask.drawable then return true end
+    for _, d in ipairs(Config.Mask.others or {}) do if worn == d then return true end end
+    return false
 end
 
 ---------------------------------------------------------------- the truck
@@ -303,7 +335,7 @@ if Config.Command then RegisterCommand(Config.Command, function() if F.state the
 RegisterCommand(Config.ActionCommand, function()
     if not F.state or F.busy or IsNuiFocused() or IsPauseMenuActive() or IsEntityDead(PlayerPedId()) then return end
     if F.mine() then
-        if not IsPedInAnyVehicle(PlayerPedId(), false) then F.mask(not F.masked) end
+        if not IsPedInAnyVehicle(PlayerPedId(), false) then F.toggleMask() end
         return
     end
     local c = offered()

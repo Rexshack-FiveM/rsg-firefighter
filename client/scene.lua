@@ -339,7 +339,7 @@ CreateThread(function()
                 if s.valve and #(pos - vector3(s.valve.x, s.valve.y, s.valve.z)) < Config.Smoke.gasRadius then bad = true end
             end
         end
-        if bad and not F.masked and not IsEntityDead(ped) then
+        if bad and not F.protected() and not IsEntityDead(ped) then
             ApplyDamageToPed(ped, Config.Smoke.damage, false)
             if GetGameTimer() - warned > 15000 then
                 warned = GetGameTimer()

@@ -61,7 +61,8 @@ Config.DrawDistance = 160.0     -- metres from which everybody sees a fire
 
 -- Smoke in a burning house and gas take health from anybody without a gas mask.
 Config.Smoke = { damage = 4, seconds = 2, gasRadius = 9.0 }
-Config.Mask = { drawable = 46, texture = 0 } -- mask of the freemode characters (component 1)
+Config.Mask = { drawable = 46, texture = 0, -- mask of the freemode characters (component 1)
+    others = { 38, 129 } } -- masks from the clothing shops that protect as well; add the numbers of your own gas masks
 
 -- Pay in dollars. rsg-economy's fare multiplier is applied on top. The hourly wage is in rsg-economy Config.Payroll.
 Config.Pay = {

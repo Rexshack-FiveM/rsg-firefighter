@@ -40,6 +40,12 @@ Logged: new firefighters (`Config.LogHire`), going off duty with calls and earni
 ## 1.0.1: fixes
 A player who is cuffed or in jail (rsg-police) can no longer work on a call, go into a burning house or get a new truck. An extinguisher that was dropped or given away is replaced after `Config.Extinguisher.again` seconds (300) instead of at once.
 
+## 1.0.2: gas mask
+Pressing G again while the mask was still being put on left the mask on the face without protection. The mask you see now always protects. A gas mask from the clothing shop also protects: `Config.Mask.others`.
+
+## Lights and siren
+With rsg-sirens running: **Q** lights, **,** siren, **.** next tone, hold **E** for the air horn. Without it, the horn key switches lights and siren together.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
