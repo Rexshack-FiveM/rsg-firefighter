@@ -55,6 +55,9 @@ Going in moves the player to one of the game's own rooms in a world of its own (
 ## Discord log
 Channel `firefighter`: `set rsg_webhook_firefighter "https://..."`. Switches: `LogHire`, `LogDuty`, `LogCalls`, `LogReports`.
 
+## 1.0.1: fixes
+A player who is cuffed or in jail (rsg-police) can no longer work on a call, go into a burning house or get a new truck. An extinguisher that was dropped or given away is replaced after `Config.Extinguisher.again` seconds (300) instead of at once.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

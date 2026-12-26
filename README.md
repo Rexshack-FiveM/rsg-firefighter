@@ -37,6 +37,9 @@ See DOCS.md for details and for what to check in game.
 Uses the shared webhook system of rsg-core, channel `firefighter`. Set `set rsg_webhook_firefighter "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: new firefighters (`Config.LogHire`), going off duty with calls and earnings (`Config.LogDuty`), calls from players (`Config.LogReports`) and, off by default, every finished call (`Config.LogCalls`).
 
+## 1.0.1: fixes
+A player who is cuffed or in jail (rsg-police) can no longer work on a call, go into a burning house or get a new truck. An extinguisher that was dropped or given away is replaced after `Config.Extinguisher.again` seconds (300) instead of at once.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

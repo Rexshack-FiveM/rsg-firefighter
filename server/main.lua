@@ -29,8 +29,15 @@ function F.working(src)
     return type(job) == 'table' and job.name == Config.Job
 end
 
--- A firefighter who can act: on duty, still working the job and not down.
-function F.available(src) return duty[src] ~= nil and core:IsDead(src) == false and F.working(src) end
+-- Cuffed or in jail (rsg-police).
+local function held(src)
+    if GetResourceState('rsg-police') ~= 'started' then return false end
+    local ok, yes = pcall(function() return exports['rsg-police']:IsCuffed(src) or exports['rsg-police']:IsJailed(src) end)
+    return ok and yes == true
+end
+
+-- A firefighter who can act: on duty, still working the job, not down and not held by the police.
+function F.available(src) return duty[src] ~= nil and core:IsDead(src) == false and F.working(src) and not held(src) end
 
 function F.stationAt(src)
     local pos = F.pos(src)
@@ -97,12 +104,15 @@ local function ensureItem()
     end
 end
 
+-- One that was dropped or given away is only replaced after a while, or it would be an endless supply.
+local lentAt = {} -- [src] = time of the last one
 local function lend(src)
     local ext, inv = Config.Extinguisher, inventory()
     if not ext or not inv then return end
     F.try(function()
         if (tonumber(inv:GetItemCount(src, ext.name)) or 0) > 0 then return end
-        if not inv:AddItem(src, ext.name, 1, { serial = 'FD' }) then notify(src, 'no_room', 'warn') end
+        if lentAt[src] and os.time() - lentAt[src] < (ext.again or 300) then return end
+        if inv:AddItem(src, ext.name, 1, { serial = 'FD' }) then lentAt[src] = os.time() else notify(src, 'no_room', 'warn') end
     end)
 end
 
@@ -111,7 +121,7 @@ local function takeBack(src)
     if not ext or not inv then return end
     F.try(function()
         local n = math.tointeger(tonumber(inv:GetItemCount(src, ext.name)) or 0) or 0
-        if n > 0 then inv:RemoveItem(src, ext.name, n) end
+        if n > 0 and inv:RemoveItem(src, ext.name, n) then lentAt[src] = nil end -- handed in
     end)
 end
 
@@ -255,7 +265,7 @@ end)
 local function gone(src)
     F.forget(src) -- before the rest: they cannot be walked out of a burning house any more
     F.endDuty(src, 'logout', true)
-    busy[src], startedAt[src], vehicleAt[src] = nil, nil, nil
+    busy[src], startedAt[src], vehicleAt[src], lentAt[src] = nil, nil, nil, nil
 end
 AddEventHandler('rsg-core:server:playerUnloaded', gone)
 AddEventHandler('playerDropped', function() gone(source) end)

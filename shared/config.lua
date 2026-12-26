@@ -14,7 +14,8 @@ Config.Vehicle = { model = 'firetruk', plate = 'LSFD', fuel = 100 } -- plate: up
 Config.VehicleCooldown = 60  -- seconds between two fire trucks for the same firefighter
 
 -- The fire extinguisher, lent to every firefighter on duty and taken back afterwards. The item is added when it is missing.
-Config.Extinguisher = { name = 'weapon_fireextinguisher', item = { label = 'Fire extinguisher', weight = 5000, stack = 1,
+-- again: seconds until one that was dropped or given away is replaced.
+Config.Extinguisher = { name = 'weapon_fireextinguisher', again = 300, item = { label = 'Fire extinguisher', weight = 5000, stack = 1,
     weapon = { hash = 'WEAPON_FIREEXTINGUISHER' }, description = 'Puts out small fires. Property of the fire department.' } }
 
 -- Keys and commands.
