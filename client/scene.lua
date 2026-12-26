@@ -230,7 +230,6 @@ RegisterNetEvent('rsg-firefighter:client:fires', function(id, hp)
 end)
 
 function F.scene(id) return scenes[id] end
-function F.allScenes() return scenes end
 function F.carriesCat(id)
     local s = scenes[id]
     return s ~= nil and s.cat ~= nil and s.cat.carrier == GetPlayerServerId(PlayerId())

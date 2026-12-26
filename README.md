@@ -46,6 +46,9 @@ Pressing G again while the mask was still being put on left the mask on the face
 ## Lights and siren
 With rsg-sirens running: **Q** lights, **,** siren, **.** next tone, hold **E** for the air horn. Without it, the horn key switches lights and siren together.
 
+## 1.0.3: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

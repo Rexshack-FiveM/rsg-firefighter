@@ -61,6 +61,9 @@ A player who is cuffed or in jail (rsg-police) can no longer work on a call, go 
 ## 1.0.2: gas mask
 Pressing G again while the mask was still being put on left the mask on the face without protection. The mask you see now always protects. A gas mask from the clothing shop also protects: `Config.Mask.others`.
 
+## 1.0.3: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
