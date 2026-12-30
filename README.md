@@ -49,6 +49,9 @@ With rsg-sirens running: **Q** lights, **,** siren, **.** next tone, hold **E** 
 ## 1.0.3: clean-up
 Unused code is gone. Nothing works differently.
 
+## 1.0.4: object gizmo
+The action key does nothing while the player places a prop with rsg-gizmo, which uses the same key.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

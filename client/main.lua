@@ -333,7 +333,7 @@ end)
 ---------------------------------------------------------------- commands
 if Config.Command then RegisterCommand(Config.Command, function() if F.state then endDuty() else startDuty() end end, false) end
 RegisterCommand(Config.ActionCommand, function()
-    if not F.state or F.busy or IsNuiFocused() or IsPauseMenuActive() or IsEntityDead(PlayerPedId()) then return end
+    if not F.state or F.busy or IsNuiFocused() or IsPauseMenuActive() or IsEntityDead(PlayerPedId()) or LocalPlayer.state.gizmoActive then return end
     if F.mine() then
         if not IsPedInAnyVehicle(PlayerPedId(), false) then F.toggleMask() end
         return
